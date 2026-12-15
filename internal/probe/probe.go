@@ -32,9 +32,10 @@ type Runner struct {
 	// Trace configures every request. Each target gets its own Tracer with
 	// cold connections, so DNS, TCP and TLS are measured on every run.
 	Trace trace.Options
-	// Concurrency caps how many targets are timed at once. TLS handshakes
-	// are CPU-bound, so too many at once on a small machine would inflate
-	// the TLS phase. Defaults to 4.
+	// Concurrency caps how many targets are timed at once. It defaults to
+	// 1: timing targets in parallel measurably inflated TTFB and made
+	// concurrent DNS lookups finish together (see docs/design.md), and a
+	// sequential pass over ~10 targets still takes only a few seconds.
 	Concurrency int
 	// Now is the wall clock used for StartedAt. Defaults to time.Now.
 	Now func() time.Time
@@ -49,7 +50,7 @@ func (r *Runner) Run(ctx context.Context) wire.Batch {
 	}
 	limit := r.Concurrency
 	if limit <= 0 {
-		limit = 4
+		limit = 1
 	}
 	opts := r.Trace
 	if opts.UserAgent == "" {
