@@ -1,0 +1,18 @@
+# Binaries
+/bin/
+*.exe
+
+# Local data
+*.db
+*.db-shm
+*.db-wal
+/data/
+
+# Test and coverage output
+*.test
+*.out
+coverage.*
+
+# Python (X1)
+__pycache__/
+.venv/

@@ -1,0 +1,54 @@
+# The fixed allow-list of probe targets. This file is the only way to add a
+# target: it is built into the binaries, and nothing a visitor sends can
+# change it.
+#
+# Politeness: each target gets one GET per region per minute (3 a minute in
+# total), with a User-Agent that links to the project. Small resources
+# (robots.txt, 204 endpoints, trace pages) keep the download phase short and
+# the load on the target negligible.
+
+regions:
+  - id: us-west-2
+    name: Oregon
+  - id: eu-central-1
+    name: Frankfurt
+  - id: ap-southeast-1
+    name: Singapore
+
+targets:
+  # The SLO is defined on the author's own site (GitHub Pages behind Fastly).
+  - id: personal-site
+    name: nicofonseca.online
+    url: https://nicofonseca.online/
+    slo: true
+
+  - id: cloudflare
+    name: Cloudflare
+    url: https://www.cloudflare.com/cdn-cgi/trace
+  - id: cloudflare-dns
+    name: Cloudflare DNS (1.1.1.1)
+    url: https://one.one.one.one/cdn-cgi/trace
+  - id: google
+    name: Google
+    url: https://www.google.com/generate_204
+  - id: google-dns
+    name: Google Public DNS
+    url: https://dns.google/
+  - id: github
+    name: GitHub
+    url: https://github.com/robots.txt
+  - id: wikipedia
+    name: Wikipedia
+    url: https://en.wikipedia.org/robots.txt
+  - id: aws
+    name: AWS (CloudFront)
+    url: https://aws.amazon.com/robots.txt
+  - id: fastly
+    name: Fastly
+    url: https://www.fastly.com/robots.txt
+  - id: microsoft
+    name: Microsoft
+    url: https://www.microsoft.com/robots.txt
+  - id: go-dev
+    name: go.dev
+    url: https://go.dev/robots.txt
