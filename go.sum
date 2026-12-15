@@ -1,2 +1,4 @@
+github.com/nichofons/reqtrace v0.1.1-0.20261215183836-49bb0a91d6a5 h1:ubSVmGeHu1Ey/tUdJ+5+i5w00Ltw87xTEcFCvKmks9g=
+github.com/nichofons/reqtrace v0.1.1-0.20261215183836-49bb0a91d6a5/go.mod h1:DlZ09A1z4GTaEH/AKpJZc5C7fZYDWDFLRZR7JWWQ6Os=
 go.yaml.in/yaml/v3 v3.0.6 h1:zcDfvjXEqTQmpjniUBLc91xYJMB2c4QOFxEF/LCEckM=
 go.yaml.in/yaml/v3 v3.0.6/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
