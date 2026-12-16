@@ -30,7 +30,7 @@ compared with Oregon.
 
 | | Milestone | State |
 | --- | --- | --- |
-| M0 | reqtrace's timing code as a public package ([nichofons/reqtrace#1](https://github.com/nichofons/reqtrace/pull/1)) | PR open |
+| M0 | reqtrace's timing code as a public package ([v0.2.0](https://github.com/nichofons/reqtrace/releases/tag/v0.2.0)) | ✅ |
 | M1 | Probe runner, signed ingest, SQLite storage, CI | ✅ |
 | M2 | Dashboard: p50/p95 per phase, region and target | |
 | M3 | Terraform: Lambda probes in 3 regions, Lightsail collector, Litestream to S3 | |
